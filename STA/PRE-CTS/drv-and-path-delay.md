@@ -26,3 +26,23 @@ $$
 现有仓库已记录 [PRE-CTS setup / transition 冲突](conflicts%20between%20setup%20and%20transition.md) 和 [SRAM CK Pin transition 违例](../CTS/transition%20violations%20of%20SRAM%20CK%20Pin.md)。这页只保留互补的 macro 输出延迟、`max_length` 和负增量诊断。
 
 来源：OneNote《ic后端一些基本定义 / STA / 为什么修DRV的优先级高于修setup/hold》。
+
+## 报表复算：Required Time 如何沿同一条路径回传
+
+**已核对原始报表：** 这是同一份 LEON pre-CTS setup 报表中的一条路径，analysis view 为 `func_ssg_rcworst_CCworst_T_125`。以下是报表数值的转录与复算，未重新运行工具。
+
+| 报表位置或量 | 时间（ns） |
+| --- | ---: |
+| Endpoint Required Time | 3.710 |
+| Endpoint Arrival Time | 4.203 |
+| Endpoint Slack | −0.493 |
+| SRAM Q1[23] 的 Required Time | 1.112 |
+| SRAM 的 clock-to-Q 增量 | 1.605 |
+
+终点的 setup 预算：$0.000 + 4.000 - 0.190 + 0.000 - 0.100 = 3.710\ \mathrm{ns}$，各项分别是捕获侧到达时间、phase shift、setup、CPPR adjustment 和 uncertainty。终点 slack 为 $3.710 - 4.203 = -0.493\ \mathrm{ns}$。
+
+沿这条报告路径往前倒推，SRAM 输出至终点的增量合计为 $4.203 - 1.605 = 2.598\ \mathrm{ns}$。因此 SRAM 输出的 Required Time 为 $3.710 - 2.598 = 1.112\ \mathrm{ns}$；往前再减去 SRAM 的 clock-to-Q，得到 $1.112 - 1.605 = -0.493\ \mathrm{ns}$。
+
+中间节点的 Required Time 是为了满足该终点检查而回推的时间预算，不是该节点独有的 setup 约束。该例中它恰好与终点 slack 同为 −0.493 ns，因为该处 Arrival Time 是 0 ns；不能据此只凭一个负的 Required Time 就定位到具体 cell 或 net。判断根因仍需看同一 view 的逐级增量、约束及对照实验。
+
+原图留在私人审阅包第 4 页的图片索引中。此处只转录必要数值，未公开原始截图中的本机路径和完整实例名。
