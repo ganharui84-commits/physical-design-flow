@@ -6,7 +6,7 @@ Innovus 的 Violation Browser 对信号网 `proc0/rf0/u0/u1/FE_OFN2606_n_2` 报 
 
 - **截图可复核**：两次报错的类型、信号网、bbox，以及局部 pin / via 图。报告描述中没有出现 short。
 - **原笔记记录**：`cutRects`、`botRects` 的尺寸和估算的 A pin 轮廓；最后将笔记称为“1:1”的设置切到 `false` 后记录为“DRC 收敛”。
-- **尚未复跑或验证**：精确 checker 条件、“1:1”对应的命令和作用范围、最后一次收敛走的是哪条修复路径，以及最终全量 DRC、连通性和 sign-off。不要把本例坐标和结论套到 [CTS_34](../STA/CTS/cts34-via-in-pin.md) 或 [Test 10 的 CTS_145](postroute-drc-test10.md)。
+- **尚未复跑或验证**：精确 checker 条件、“1:1”对应的命令和作用范围、最后一次收敛走的是哪条修复路径，以及最终全量 DRC、连通性和 sign-off。不要把本例坐标和结论套到 [CTS_34](../STA/CTS/cts34-via-in-pin.md) 或 [Test 10 的 CTS_145](../DEBUG_CASES/postroute-drc-test10.md)。
 
 ## 1. 先把两次 marker 对上
 

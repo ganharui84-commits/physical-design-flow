@@ -19,6 +19,6 @@
 
 **对照判据：** 同一 net 也可以触发 pin-access 几何规则；如果另有跨 net 导通证据，应作为独立 short/连通性问题核查。先用同口径检查确认通过，再比较 clock slew/skew 及相关端点 slack。这里没有已验证的修复参数，也没有将其他 clock net 的结果套到 `CTS_34`。
 
-另一个独立例子：[LEON 信号网 ViaInPin：用 cutRects 和 botRects 对照 marker](../../DEBUG_CASES/ViaInPin_M1_Landing.md)。该例提供查几何的办法，不代表 CTS_34 的根因或修复已验证。
+另一个独立例子：[LEON 信号网 ViaInPin：用 cutRects 和 botRects 对照 marker](../../DRC/ViaInPin_M1_Landing.md)。该例提供查几何的办法，不代表 CTS_34 的根因或修复已验证。
 
 来源：OneNote《APR各阶段后报告 / CTS / CTS》，原图两张。
