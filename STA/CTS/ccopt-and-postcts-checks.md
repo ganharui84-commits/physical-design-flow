@@ -17,6 +17,19 @@ optDesign -expandedViews -setup -hold -drv -outDir "myreports/postcts_reports/in
 
 这些是笔记里的命令摘录，未在本次整理中运行。原笔记里的另一条 `optDesign` 示例重复给出 `-postCTS`；保留在私人源稿，不另造一条命令。
 
-**笔记观察：** 某份 CTS hold 报告 slack 为 `0.004`，原文未在该句列单位。它是单次结果，不能据此判断全集是否闭合。分频时钟例外的原始命令与证据边界见 [SDC / MMMC](../sdc-mmmc-and-spef.md#sdc主时钟到分频时钟的例外)。已有 [SRAM CK transition](transition%20violations%20of%20SRAM%20CK%20Pin.md) 案例不重复。
+**笔记观察：** 某份 CTS hold 报告 slack 为 `0.004`，原文未在该句列单位。它是单次结果，不能据此判断全集是否闭合。分频时钟例外的原始命令与证据边界见 [SDC / MMMC](../sdc-mmmc-and-spef.md)。已有 [SRAM CK transition](transition%20violations%20of%20SRAM%20CK%20Pin.md) 案例不重复。
+
+## 对照现有脚本：构树、传播、局部布线、优化是四件事
+
+| 检查点 | 脚本证据 | 复查记录 |
+| --- | --- | --- |
+| 构树候选 | [05_innovus_clock.tcl](../../scripts/tcl/05_innovus_clock.tcl) 配置 `buffer_cells`、don't-use、clock gating，且设 `use_inverters false` | 记录实际候选与 filter reason；候选列表中有大驱动不保证优化器最终可用 |
+| NDR 和拓扑 | 同脚本把 `cts_route` 分配给 `top`、`trunk`，未在该段给 `leaf` 指定同一 route type | 查出问题的是哪类 net，把 tech LEF、实际 route type、prefer layer 和 pin access 分开 |
+| 生成并落地时钟树 | 同脚本先生成并 source spec，再 `ccopt_design -cts`；随后设 propagated、局部 detail route，最后把所选时钟线与 via 标为 fixed | 分开记录树拓扑、传播状态及 marker 首次出现的阶段；不要假定 CCOpt 完成就等于几何检查完成 |
+| Post-CTS opt | [06_innovus_clockopt.tcl](../../scripts/tcl/06_innovus_clockopt.tcl) 固定时钟 routing，切换视角并重设 propagated，出 setup/hold full-clock 报告 | 核对实际启用的 view、clock/data transition、OCV/CPPR；脚本中 `setDontUse *DLY* true` 是注释，不等于主动取消旧状态 |
+
+跑前先核对脚本引用的 `scripts/viewDefinition.postcts.tcl`：当前仓库树中未见该文件。需要从实际运行环境补齐依赖，再核对 active views；不要把 [已跟踪的 viewDefinition.tcl](../../scripts/tcl/viewDefinition.tcl) 直接当成 post-CTS 配置。
+
+**建议的复查顺序：** 先确认时钟树和 skew group 的 sink 数；再看 insertion delay/skew、clock transition 与同一 sink 的 full clock path；最后成对看 setup/hold，并复查 DRC 和面积。分清时钟传播断点、cell 过滤、库上限与 SDC 上限；尤其不要先大范围放宽 transition 约束来掩盖高负载。看完只记录能从该 checkpoint 输出证明的项目。
 
 来源：OneNote《IC后端学习 / 时钟树综合》《IC后端学习 / 时序优化 / 修HOLD》。

@@ -42,4 +42,17 @@ report_timing -delay_type min -max_paths 5
 
 慢角笔记记录了 `remove_design -all`、重新指定库、重新读网表与约束，再反标 `mac16_ss.spef`。**待验证：** 原笔记将其描述为「彻底清空内存中的旧设计和库数据」；这里不把该命令等同于已卸载所有库。逐角匹配逻辑库、网表、SDC 和 SPEF，检查寄生标注覆盖，以及异步复位对应的 recovery/removal 路径。笔记提到需导出三个 RC corner，但这不代表三个角均已通过签核。
 
+## MMMC 对账与交接检查
+
+| 检查对象 | 实际核对方法 | 常见误判 |
+| --- | --- | --- |
+| Constraint mode | 确认 SDC 文件和 active mode；检查时钟定义、generated clock、I/O 预算与例外对象集合 | 在交互模式里执行了命令，不代表它落在发生违例的 mode/view |
+| Library set | 分开列出 standard cell 与每种 SRAM 的 Liberty；对照 PVT、宏名和有效 timing arc | fast view 中引用 slow macro 库，不代表宏被分析在 fast PVT |
+| RC corner | 对照实际 QRC tech file、温度和输出 SPEF；按项目给 PVT、RC 角取对应组合 | 名称叫 `rc_best` 不代表指向 rcbest 文件；LEON 当前跟踪脚本实际指向 typical QRC |
+| Activated view | 区分“已定义”和“已激活”；执行仓库案例用过的 `report_analysis_views -type active`，保存 setup/hold 各自的 view 列表 | 只看报表文件名，或只看一个 setup 角就判定整个 MMMC 覆盖完整 |
+
+**多周期复验顺序：** 先记 baseline 的实际 launch/capture edge、source/master clock 和目标路径；核对 RTL/接口的有效周期与例外作用域；如确有多周期，再只对必要对象比较 max 和 min，包括反方向和同域是否受到波及。用同一 view 的边沿与 slack 验证，不能把 `setup 2 / hold 1` 当作不用看 edge 的模板，也不要为了去掉违例创建异步 false path。
+
+**SPEF 交接记录：** 为每个场景写清 `设计/网表版本 | mode/SDC | 标准单元与宏 Liberty | 提取 RC 角/SPEF | 时钟状态 | 寄生未标注网络 | setup/hold 与 recovery/removal 报告`。比较 Innovus 和 PrimeTime 时先核对单位、网表层级及 net 名映射、SPEF 标注和约束/derate/SI 口径，再比较同一端点的增量。上文的 LEON MMMC 示例和 mac16 的 PrimeTime 记录是不同项目，不混用其文件或默认角。
+
 来源：OneNote《IC后端学习 / 流程简介，编写时钟约束文件，PVT MEM概念》《IC后端学习 / 时钟树综合》《ECO / PT / 需要导出三个corner的rc SPEF》。基础对象定义亦见 [仓库 Tcl 指南](../scripts/tcl/README.md)。

@@ -25,6 +25,15 @@ $$
 
 现有仓库已记录 [PRE-CTS setup / transition 冲突](conflicts%20between%20setup%20and%20transition.md) 和 [SRAM CK Pin transition 违例](../CTS/transition%20violations%20of%20SRAM%20CK%20Pin.md)。这页只保留互补的 macro 输出延迟、`max_length` 和负增量诊断。
 
+## 将根因猜测做成可复验的 A/B 实验
+
+1. **固定对象：** 恢复同一 pre-CTS checkpoint，固定 view、端点、库、RC 与约束版本。先记录 top path 和原路径的 full-clock 报告、该 macro 的 CK slew / Q load、对应 net 的 fanout、DRV 以及缓冲链。
+2. **拆分读数：** 以 `Q1[23]` 为分界，分别记录 SRAM clock-to-Q 和下游 cell/net 增量。不要把宏的 `1.605 ns` 当成全链延迟，也不要从终点 slack 反推出某个 buffer 的插入原因。
+3. **先证明状态、再改一项：** 在 [pre-CTS 脚本](../../scripts/tcl/04_innovus_placeopt.tcl) 中，展示 `-maxLength 500` 的配置行是注释；这不能证明实际 run 没有限值，也不能证明限值就是 500。先从该 run 的有效设置和日志确认基线，再单独改变线长上限，重跑同一步并比对同一端点、路径增量、缓冲数量、WNS/TNS、DRV 和拥塞。必要时另开一组只改 max transition，不把两项混在一起。
+4. **验证负 net delay：** 原笔记的 `−11.8 ps` 不能自动和下文 setup 报表视为同一个 view / edge。先记 driver/sink/edge、阈值和报表视角，再在同条件分别核对基础延迟、SI 增量和 slew。用于示意的 100 ps 和 88.2 ps 不是额外测得的时间戳。
+
+**什么不算证据：** `FE_OFC` 命名只能提示去查插入阶段；另一条路径的正 hold slack 不能说明工具是否为这个端点修过 hold；一次改变多个参数后的好转也不能确定是线长约束导致的。对照尚未运行。
+
 来源：OneNote《ic后端一些基本定义 / STA / 为什么修DRV的优先级高于修setup/hold》。
 
 ## 报表复算：Required Time 如何沿同一条路径回传
