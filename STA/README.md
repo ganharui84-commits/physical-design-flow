@@ -12,7 +12,7 @@
 | SDC / MMMC | [约束、分析视角与 SPEF 对照](sdc-mmmc-and-spef.md) |
 | CTS / CCOpt | [时钟树与 post-CTS 检查](CTS/ccopt-and-postcts-checks.md) · [CTS_34 ViaInPin](CTS/cts34-via-in-pin.md) |
 | Timing Closure | [Post-route 收敛记录](POST-ROUTE/timing-closure-checks.md) |
-| DRC / connectivity | [Test 10：优化前后 DRC 对比](../DEBUG_CASES/postroute-drc-test10.md) · [ViaInPin：Via1 底部 M1 与 A pin](../DRC/ViaInPin_M1_Landing.md) |
+| [DRC / connectivity](../DRC/README.md) | [Test 10：优化前后 DRC 对比](../DEBUG_CASES/postroute-drc-test10.md) · [ViaInPin：Via1 底部 M1 与 A pin](../DRC/ViaInPin_M1_Landing.md) |
 
 原始 OneNote 保持不变。公开文档不包含私人会话地址或未经核对可公开的截图；文档末尾的来源标题可在原笔记本中定位。
 
