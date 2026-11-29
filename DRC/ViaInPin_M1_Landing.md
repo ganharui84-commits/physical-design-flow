@@ -75,6 +75,13 @@ dbGet $inst.cell.lefFileName
 grep -RniE --include='*.tcl' --include='*.cmd' --include='README*' 'via[_-]*in[_-]*pin' .
 ```
 
+**追查历史设置：** [TILOS 的 NanGate45 Innovus 脚本](https://github.com/TILOS-AI-Institute/MacroPlacement/blob/main/Flows/NanGate45/mempool_group/scripts/cadence/run_invs.tcl#L120-L121) 在相邻两行把 `routeWithViaInPin` 和 `routeWithViaOnlyForStandardCellPin` 都设为 `1:1`。这个独立例子说明仅有值 `1:1` 不能识别选项；它不代表 LEON 使用过相同配置，也不是修改建议。拿到当次命令记录及实际加载的 LEF 后，可用下面的关键词补查（将占位文件名换成现场文件）：
+
+```bash
+grep -niE 'routeWithViaInPin|routeWithViaOnlyForStandardCellPin|LEF58_VIAINPINONLY' -- run.log loaded.lef
+```
+
+
 ![笔记中用于对照的 BG_scan_out_10：A 侧引线与 pin 外 via](assets/via-in-pin-m1-landing/layout-external-via.png)
 
 上图是笔记另找的 **BG_scan_out_10 对照**，不是同一条违规 net 的修复后截图。它能提示「M1 接到 pin、再在外侧换层」的形态，不能证明两处用同一 master、约束或已通过相同 checker。
