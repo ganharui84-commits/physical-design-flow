@@ -31,6 +31,8 @@
 
 这是 LEON 的 Test 10 记录，比较同一轮试验的 Routed 和 Optimized 数据库。项目当前的 [post-route 脚本](../scripts/tcl/08_innovus_routeopt.tcl) 分开调用 `verifyConnectivity`、`verifyGeometry`、`verifyProcessAntenna`；脚本仅用作排查入口，不能反推历史两份报表使用了完全相同的选项。
 
+当前脚本的检查入口也不一样：[07 Routed](../scripts/tcl/07_innovus_route.tcl#L93-L96) 使用 `verify_drc -limit 99999`，并给 `verifyConnectivity` 指定 `-error 99999 -report …`；[08 Optimized](../scripts/tcl/08_innovus_routeopt.tcl#L94-L100) 的 `verify_drc` 行已注释，实际调用 `verifyConnectivity`、`verifyGeometry`、`verifyProcessAntenna`。这只证明当前脚本口径不同，不能拿来推断 Test 10 当时的参数。
+
 | 取证项 | 当前证据 | 尚缺 |
 | --- | --- | --- |
 | M1 short | 原截图里两行均为 `Metal1(1)`，对象列分别列出 NET `CTS_145` 与 CTS buffer instance；两处 marker 的坐标略有不同 | 实例对象列不是具体 pin。应确认每条 marker 内的实际相交 shape、pin 名称和所属 net |

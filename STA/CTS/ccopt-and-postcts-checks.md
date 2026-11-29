@@ -30,6 +30,8 @@ optDesign -expandedViews -setup -hold -drv -outDir "myreports/postcts_reports/in
 
 跑前先核对脚本引用的 `scripts/viewDefinition.postcts.tcl`：当前仓库树中未见该文件。需要从实际运行环境补齐依赖，再核对 active views；不要把 [已跟踪的 viewDefinition.tcl](../../scripts/tcl/viewDefinition.tcl) 直接当成 post-CTS 配置。
 
+**切换 view 时另存一份前后快照。** [06 clockopt](../../scripts/tcl/06_innovus_clockopt.tcl#L31-L37) 和 [08 routeopt](../../scripts/tcl/08_innovus_routeopt.tcl#L25-L31) 都在 `source` 之前选取当时的 active constraint modes，之后才设置 propagated clock 和 clock/data transition override。分别保存 `source` 前后的 active views 及其 constraint modes，再检查目标 mode 实际生效的传播状态和 transition 上限。阶段视角文件未纳入仓库，目前不能断定 mode 是否真的发生变化。
+
 **建议的复查顺序：** 先确认时钟树和 skew group 的 sink 数；再看 insertion delay/skew、clock transition 与同一 sink 的 full clock path；最后成对看 setup/hold，并复查 DRC 和面积。分清时钟传播断点、cell 过滤、库上限与 SDC 上限；尤其不要先大范围放宽 transition 约束来掩盖高负载。看完只记录能从该 checkpoint 输出证明的项目。
 
 来源：OneNote《IC后端学习 / 时钟树综合》《IC后端学习 / 时序优化 / 修HOLD》。
