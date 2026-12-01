@@ -34,4 +34,10 @@ optDesign -expandedViews -setup -hold -drv -outDir "myreports/postcts_reports/in
 
 **建议的复查顺序：** 先确认时钟树和 skew group 的 sink 数；再看 insertion delay/skew、clock transition 与同一 sink 的 full clock path；最后成对看 setup/hold，并复查 DRC 和面积。分清时钟传播断点、cell 过滤、库上限与 SDC 上限；尤其不要先大范围放宽 transition 约束来掩盖高负载。看完只记录能从该 checkpoint 输出证明的项目。
 
+## Hold 排查：区分单条路径、复位归因和优化器动作
+
+- **已核对代表性报告：** 报告标题是 `MET Hold Check`，路径组为 `reg2reg`，view 为 `func_fast_rcbest`。首行时钟 `Slew` 栏的 `0.004` 不是该路径的 `Slack Time`。原笔记另记有 `0.004` 的 slack，但暂无匹配报告确认对应路径和单位。这张报告也不是后文要核对的复位输入路径。Closure 必须重新核对所有目标 hold view 的 WNS、TNS 和违例条数，不能靠单条路径。
+- **复位是待验证归因：** 从 `in2reg` 抽取最差路径，核对实际 startpoint 是否为 reset、endpoint 接的是数据端还是异步控制端、报告检查的是 hold 还是 recovery/removal。再核对当前 view 下生效的 SDC，确认 reset 的 ideal 属性及例外；在同一 checkpoint 上一次只改一个因素，并记录修复动作及同口径的 setup/hold 结果。不把整组 `in2reg` 违例直接归给 reset。
+- **区分阶段和目的：** [Post-CTS 脚本](../../scripts/tcl/06_innovus_clockopt.tcl) 设置 `POSTCTS_` 实例前缀，且在一次 `optDesign` 中同时启用 setup、hold 和 DRV。用前后 checkpoint 的实例和连接差分确认一颗 cell 是否在这个阶段新增；前缀本身不能证明是 hold 修复。原笔记中的 `setDontUse *DLY* false` 也不证明历史运行实际开放或选用了 DLY；需核对当时的生效设置及优化日志。
+
 来源：OneNote《IC后端学习 / 时钟树综合》《IC后端学习 / 时序优化 / 修HOLD》。
