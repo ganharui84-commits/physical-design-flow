@@ -17,7 +17,7 @@ optDesign -expandedViews -setup -hold -drv -outDir "myreports/postcts_reports/in
 
 这些是笔记里的命令摘录，未在本次整理中运行。原笔记里的另一条 `optDesign` 示例重复给出 `-postCTS`；保留在私人源稿，不另造一条命令。
 
-**笔记观察：** 某份 CTS hold 报告 slack 为 `0.004`，原文未在该句列单位。它是单次结果，不能据此判断全集是否闭合。分频时钟例外的原始命令与证据边界见 [SDC / MMMC](../sdc-mmmc-and-spef.md)。已有 [SRAM CK transition](transition%20violations%20of%20SRAM%20CK%20Pin.md) 案例不重复。
+Hold 报告的数值及其适用范围见下文的排查记录。分频时钟例外的原始命令与证据边界见 [SDC / MMMC](../sdc-mmmc-and-spef.md)。已有 [SRAM CK transition](transition%20violations%20of%20SRAM%20CK%20Pin.md) 案例不重复。
 
 ## 对照现有脚本：构树、传播、局部布线、优化是四件事
 
